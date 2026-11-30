@@ -598,6 +598,7 @@ namespace fmt
 }
 #endif
 
+#if __has_include(<glaze/glaze.hpp>)
 namespace glz
 {
 	template <class T, std::size_t N>
@@ -609,3 +610,4 @@ namespace glz
 		};
 	};
 }
+#endif

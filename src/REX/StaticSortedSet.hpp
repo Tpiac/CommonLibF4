@@ -511,6 +511,7 @@ namespace fmt
 }
 #endif
 
+#if __has_include(<glaze/glaze.hpp>)
 namespace glz
 {
 	template <class T, std::size_t N, class KeyCompare>
@@ -522,3 +523,4 @@ namespace glz
 		};
 	};
 }
+#endif
