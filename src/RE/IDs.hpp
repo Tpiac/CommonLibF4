@@ -714,6 +714,13 @@ namespace RE::ID
 		inline constexpr auto Singleton = F4SE::CreateVariantId(1'569'384, 2'255'115);
 	}
 
+	namespace BSBatchRenderer
+	{
+		inline constexpr auto RenderBatches = F4SE::CreateVariantId(1'083'446, 2'318'697);
+		inline constexpr auto RenderPassImmediately = F4SE::CreateVariantId(244'233, 2'318'699);
+		inline constexpr auto RenderPassImpl = F4SE::CreateVariantId(1'543'785, 2'318'710);
+	}
+
 	namespace BSBloodSplatterShaderProperty
 	{
 		inline constexpr auto SetFadeSourceRecurse = F4SE::CreateVariantId(160'657, 2'317'965);
@@ -740,9 +747,29 @@ namespace RE::ID
 		inline constexpr auto EnableShadedBackground = F4SE::CreateVariantId(278'402, 2'287'022);
 	}
 
+	namespace BSComputeShader
+	{
+		inline constexpr auto LoadTechniquesFromStream = F4SE::CreateVariantId(166'975, 2'319'682);
+	}
+
+	namespace BSCubeMapCamera
+	{
+		inline constexpr auto ClickCubeMap = F4SE::CreateVariantId(593'615, 2'318'829);
+	}
+
+	namespace BSDFPrePassShader
+	{
+		inline constexpr auto CreateCommandBuffer = F4SE::CreateVariantId(1'285'447, 2'318'501);
+	}
+
 	namespace BSGraphics
 	{
 		inline constexpr auto CurrentRendererWindow = F4SE::CreateVariantId(91'810, 2'704'431);
+		inline constexpr auto CreateD3DAndSwapChain = F4SE::CreateVariantId(224'250, 2'277'018, 4'492'363);
+		inline constexpr auto D3D11CreateDeviceAndSwapChainImportStub = F4SE::CreateVariantId(438'126, 2'725'810, 4'818'708);
+		inline constexpr auto RenderAlphaTestZPrePass = F4SE::CreateVariantId(767'228, 2'277'053);
+		inline constexpr auto RenderZPrePass = F4SE::CreateVariantId(901'559, 2'277'052);
+		inline constexpr auto SetDirtyStates = F4SE::CreateVariantId(1'557'284, 2'277'017);
 
 		namespace RenderData
 		{
@@ -753,6 +780,14 @@ namespace RE::ID
 		{
 			inline constexpr auto Singleton = F4SE::CreateVariantId(1'508'457, 2'666'735);
 			inline constexpr auto SetEnableDynamicResolution = F4SE::CreateVariantId(116'947, 2'277'197);
+			inline constexpr auto AcquireRenderTarget = F4SE::CreateVariantId(1'468'639, 2'277'219);
+			inline constexpr auto CreateCubeMapRenderTarget = F4SE::CreateVariantId(1'397'856, 2'277'178);
+			inline constexpr auto CreateDepthStencilTarget = F4SE::CreateVariantId(1'159'619, 2'277'177);
+			inline constexpr auto ReleaseRenderTarget = F4SE::CreateVariantId(1'374'956, 2'277'220);
+			inline constexpr auto SetCurrentRenderTarget = F4SE::CreateVariantId(1'502'425, 2'277'188);
+			inline constexpr auto SetTextureRenderTarget = F4SE::CreateVariantId(1'513'035, 2'277'199);
+			inline constexpr auto SetUseDynamicResolutionViewportAsDefaultViewport = F4SE::CreateVariantId(676'851, 2'277'194);
+			inline constexpr auto UpdateDynamicResolution = F4SE::CreateVariantId(1'115'215, 2'277'195);
 		}
 
 		namespace Renderer
@@ -761,11 +796,27 @@ namespace RE::ID
 			inline constexpr auto DecRef = F4SE::CreateVariantId(194'808, 2'276'870);
 			inline constexpr auto Begin = F4SE::CreateVariantId(288'964, 2'276'833);
 			inline constexpr auto End = F4SE::CreateVariantId(700'869, 2'276'834);
+			inline constexpr auto DoZPrePass = F4SE::CreateVariantId(1'491'502, 2'276'973);
+			inline constexpr auto DrawDynamicTriShape = F4SE::CreateVariantId(891'634, 2'276'857);
+			inline constexpr auto DrawInstancedTriShape = F4SE::CreateVariantId(1'240'292, 2'276'849);
+			inline constexpr auto DrawParticleShaderTriShape = F4SE::CreateVariantId(611'952, 2'276'858);
+			inline constexpr auto DrawTriShape = F4SE::CreateVariantId(763'320, 2'276'846);
+			inline constexpr auto DrawTriShapeIndexed = F4SE::CreateVariantId(1'533'773, 2'276'847);
+			inline constexpr auto DrawTriShapeLargeIndices = F4SE::CreateVariantId(815'221, 2'276'848);
+			inline constexpr auto FlushConstantGroup = F4SE::CreateVariantId(1'515'598, 0);
+			inline constexpr auto GetShaderConstantGroupPS = F4SE::CreateVariantId(266'527, 2'317'224);
+			inline constexpr auto ProcessCommandBuffer = F4SE::CreateVariantId(673'619, 2'276'979);
+			inline constexpr auto ResetState = F4SE::CreateVariantId(405'603, 2'276'966);
+			inline constexpr auto ResetWindow = F4SE::CreateVariantId(796'949, 2'276'825);
+			inline constexpr auto RunComputeShader = F4SE::CreateVariantId(1'108'829, 2'276'940);
+			inline constexpr auto SetShaders = F4SE::CreateVariantId(894'905, 2'276'942);
+			inline constexpr auto WindowSizeChanged = F4SE::CreateVariantId(212'827, 2'276'824);
 		}
 
 		namespace State
 		{
 			inline constexpr auto Singleton = F4SE::CreateVariantId(600'795, 2'704'621);
+			inline constexpr auto UpdateTemporalData = F4SE::CreateVariantId(376'068, 2'277'095);
 		}
 
 		namespace Utility
@@ -780,6 +831,17 @@ namespace RE::ID
 	namespace BSIdleInputWatcher
 	{
 		inline constexpr auto Singleton = F4SE::CreateVariantId(487'306, 2'693'716, 4'801'008);
+	}
+
+	namespace BSImagespaceShader
+	{
+		inline constexpr auto Dispatch = F4SE::CreateVariantId(656'678, 2'319'298);
+		inline constexpr auto Render = F4SE::CreateVariantId(1'388'477, 2'319'297);
+	}
+
+	namespace BSImagespaceShaderLensFlare
+	{
+		inline constexpr auto RenderLensFlare = F4SE::CreateVariantId(676'108, 2'317'547);
 	}
 
 	namespace BSInputDevice
@@ -922,9 +984,29 @@ namespace RE::ID
 		}
 	}
 
+	namespace BSShader
+	{
+		inline constexpr auto BeginTechnique = F4SE::CreateVariantId(1'041'640, 2'318'876);
+		inline constexpr auto BuildCommandBuffer = F4SE::CreateVariantId(833'764, 2'318'870);
+		inline constexpr auto Load = F4SE::CreateVariantId(101'507, 2'318'873);
+	}
+
+	namespace BSShaderAccumulator
+	{
+		inline constexpr auto RenderAlphaGeometry = F4SE::CreateVariantId(1'445'970, 2'317'903);
+		inline constexpr auto RenderBatches = F4SE::CreateVariantId(1'048'494, 2'317'894);
+		inline constexpr auto RenderGeometryGroup = F4SE::CreateVariantId(1'379'976, 2'317'897);
+		inline constexpr auto RenderOpaqueDecals = F4SE::CreateVariantId(163'409, 2'317'871);
+	}
+
 	namespace BSShaderProperty
 	{
 		inline constexpr auto SetMaterial = F4SE::CreateVariantId(706'318, 2'316'285);
+	}
+
+	namespace BSShaderRenderTargets
+	{
+		inline constexpr auto Create = F4SE::CreateVariantId(1'118'299, 2'318'909);
 	}
 
 	namespace BSShaderTextureSet
@@ -935,6 +1017,21 @@ namespace RE::ID
 	namespace BSShaderUtil
 	{
 		inline constexpr auto SetMaterialAlpha = F4SE::CreateVariantId(211'260, 2'317'566);
+	}
+
+	namespace BSShadowDirectionalLight
+	{
+		inline constexpr auto Render = F4SE::CreateVariantId(871'921, 2'319'335);
+	}
+
+	namespace BSShadowFrustumLight
+	{
+		inline constexpr auto Render = F4SE::CreateVariantId(56'471, 2'319'638);
+	}
+
+	namespace BSShadowParabolicLight
+	{
+		inline constexpr auto Render = F4SE::CreateVariantId(973'717, 2'319'648);
 	}
 
 	namespace BSSoundHandle
@@ -1211,6 +1308,21 @@ namespace RE::ID
 	namespace DoBeforeNewOrLoadCompletedEvent
 	{
 		inline constexpr auto GetEventSource = F4SE::CreateVariantId(787'908, 2'695'542, 4'802'833);
+	}
+
+	namespace DrawWorld
+	{
+		inline constexpr auto Begin = F4SE::CreateVariantId(502'840, 2'318'286);
+		inline constexpr auto DeferredComposite = F4SE::CreateVariantId(728'427, 2'318'313);
+		inline constexpr auto DeferredLightsImpl = F4SE::CreateVariantId(1'108'521, 2'318'312);
+		inline constexpr auto DeferredPrePass = F4SE::CreateVariantId(56'596, 2'318'301);
+		inline constexpr auto Forward = F4SE::CreateVariantId(656'535, 2'318'315);
+		inline constexpr auto ForwardAlphaImpl = F4SE::CreateVariantId(338'205, 0);
+		inline constexpr auto Render_PreUI = F4SE::CreateVariantId(984'743, 2'318'321);
+		inline constexpr auto Render_UI = F4SE::CreateVariantId(587'723, 2'318'322);
+		inline constexpr auto Render_UICallee = F4SE::CreateVariantId(1'130'087, 2'318'322);
+		inline constexpr auto SetCompanionLocalMapRenderFunc = F4SE::CreateVariantId(1'182'240, 2'318'360);
+		inline constexpr auto SetUpdateWaterFunc = F4SE::CreateVariantId(570'869, 2'318'355);
 	}
 
 	namespace EffectItem
@@ -1567,6 +1679,8 @@ namespace RE::ID
 	namespace ImageSpaceManager
 	{
 		inline constexpr auto Singleton = F4SE::CreateVariantId(161'743, 2'712'627);
+		inline constexpr auto InitEffects = F4SE::CreateVariantId(889'489, 2'316'625);
+		inline constexpr auto RenderEffectRange = F4SE::CreateVariantId(459'505, 2'316'593);
 	}
 
 	namespace ImageSpaceModifierInstance
@@ -1609,6 +1723,7 @@ namespace RE::ID
 		inline constexpr auto Offscreen_SetDirectionalLight = F4SE::CreateVariantId(987'144, 2'222'544);
 		inline constexpr auto Release = F4SE::CreateVariantId(74'749, 2'222'520);
 		inline constexpr auto SetViewport = F4SE::CreateVariantId(825'410, 2'222'552);
+		inline constexpr auto RenderPrepassesAndMenus = F4SE::CreateVariantId(1'189'309, 2'222'566);
 	}
 
 	namespace Inventory3DManager
@@ -1701,6 +1816,7 @@ namespace RE::ID
 	{
 		inline constexpr auto PopulateLoadScreens = F4SE::CreateVariantId(316'170, 2'249'232);
 		inline constexpr auto StartTestingLoadingMenu = F4SE::CreateVariantId(933'696, 2'249'224);
+		inline constexpr auto Render = F4SE::CreateVariantId(135'719, 2'249'225);
 	}
 
 	namespace LocationMarkerArrayUpdate
@@ -1749,6 +1865,12 @@ namespace RE::ID
 		inline constexpr auto GameDataLoaded = F4SE::CreateVariantId(1'004'331, 2'698'032);
 		inline constexpr auto GameSystemsShouldUpdate = F4SE::CreateVariantId(779'552, 2'698'031);
 		inline constexpr auto SetCameraFOV = F4SE::CreateVariantId(1'348'813, 2'228'973);
+		inline constexpr auto DrawGamePause = F4SE::CreateVariantId(572'620, 2'228'977);
+		inline constexpr auto DrawWorld_And_UI = F4SE::CreateVariantId(408'683, 2'228'969);
+		inline constexpr auto OnIdle = F4SE::CreateVariantId(633'524, 2'228'917);
+		inline constexpr auto Run = F4SE::CreateVariantId(1'125'396, 2'718'225, 4'484'191);
+		inline constexpr auto Run_WindowsMessageLoop = F4SE::CreateVariantId(847'266, 2'228'915);
+		inline constexpr auto Swap = F4SE::CreateVariantId(1'075'087, 2'228'913);
 	}
 
 	namespace MemoryManager
@@ -2114,6 +2236,11 @@ namespace RE::ID
 	{
 		inline constexpr auto ItemIsPowerConnection = F4SE::CreateVariantId(17'704, 2'195'078);
 		inline constexpr auto ItemIsPowerReceiver = F4SE::CreateVariantId(210'626, 2'195'060);
+	}
+
+	namespace Precipitation
+	{
+		inline constexpr auto RenderOcclusionMap = F4SE::CreateVariantId(1'114'882, 2'208'812);
 	}
 
 	namespace ProcessLists
