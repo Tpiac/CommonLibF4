@@ -50,4 +50,10 @@ namespace RE::BSGraphics
 	};
 
 	static_assert(sizeof(RendererData) == 0x25C0);
+
+	[[nodiscard]]
+	inline RendererData* GetRendererData()
+	{
+		return RendererData::GetSingleton();
+	}
 }

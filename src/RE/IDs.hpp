@@ -770,6 +770,7 @@ namespace RE::ID
 		inline constexpr auto RenderAlphaTestZPrePass = F4SE::CreateVariantId(767'228, 2'277'053);
 		inline constexpr auto RenderZPrePass = F4SE::CreateVariantId(901'559, 2'277'052);
 		inline constexpr auto SetDirtyStates = F4SE::CreateVariantId(1'557'284, 2'277'017);
+		inline constexpr auto GlobalContext = F4SE::CreateVariantId(33'539, 2'704'428);
 
 		namespace RenderData
 		{

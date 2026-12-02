@@ -75,4 +75,11 @@ namespace RE::BSGraphics
 	};
 
 	static_assert(sizeof(State) == 0x3C0);
+
+	inline void SetDirtyStates(bool a_outputStateOnly, bool a_compute)
+	{
+		using func_t = decltype(&SetDirtyStates);
+		static REL::Relocation<func_t> func{ ID::BSGraphics::SetDirtyStates };
+		func(a_outputStateOnly, a_compute);
+	}
 }
