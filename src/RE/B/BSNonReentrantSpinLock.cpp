@@ -1,4 +1,5 @@
 #include "RE/B/BSNonReentrantSpinLock.hpp"
+#include "RE/B/BSSpinLockPolicy.hpp"
 
 namespace RE
 {
