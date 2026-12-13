@@ -1317,6 +1317,7 @@ namespace RE::ID
 		inline constexpr auto DeferredComposite = F4SE::CreateVariantId(728'427, 2'318'313);
 		inline constexpr auto DeferredLightsImpl = F4SE::CreateVariantId(1'108'521, 2'318'312);
 		inline constexpr auto DeferredPrePass = F4SE::CreateVariantId(56'596, 2'318'301);
+		inline constexpr auto EndOfFrameImagespaceEffectsEnabled = F4SE::CreateVariantId(1'327'954, 2'677'855, 4'784'523);
 		inline constexpr auto Forward = F4SE::CreateVariantId(656'535, 2'318'315);
 		inline constexpr auto ForwardAlphaImpl = F4SE::CreateVariantId(338'205, 0);
 		inline constexpr auto Render_PreUI = F4SE::CreateVariantId(984'743, 2'318'321);
