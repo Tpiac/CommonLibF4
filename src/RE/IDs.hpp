@@ -757,6 +757,11 @@ namespace RE::ID
 		inline constexpr auto ClickCubeMap = F4SE::CreateVariantId(593'615, 2'318'829);
 	}
 
+	namespace BSCullingGroup
+	{
+		inline constexpr auto Add = F4SE::CreateVariantId(1'175'493, 2'275'917);
+	}
+
 	namespace BSDFPrePassShader
 	{
 		inline constexpr auto CreateCommandBuffer = F4SE::CreateVariantId(1'285'447, 2'318'501);
@@ -786,6 +791,7 @@ namespace RE::ID
 			inline constexpr auto CreateDepthStencilTarget = F4SE::CreateVariantId(1'159'619, 2'277'177);
 			inline constexpr auto ReleaseRenderTarget = F4SE::CreateVariantId(1'374'956, 2'277'220);
 			inline constexpr auto SetCurrentRenderTarget = F4SE::CreateVariantId(1'502'425, 2'277'188);
+			inline constexpr auto SetCurrentViewportForceToRenderTargetDimensions = F4SE::CreateVariantId(1'208'720, 2'277'193);
 			inline constexpr auto SetTextureRenderTarget = F4SE::CreateVariantId(1'513'035, 2'277'199);
 			inline constexpr auto SetUseDynamicResolutionViewportAsDefaultViewport = F4SE::CreateVariantId(676'851, 2'277'194);
 			inline constexpr auto UpdateDynamicResolution = F4SE::CreateVariantId(1'115'215, 2'277'195);
@@ -886,6 +892,12 @@ namespace RE::ID
 			inline constexpr auto GetHandle = F4SE::CreateVariantId(901'626, 2'188'676);
 			inline constexpr auto GetSmartPointer = F4SE::CreateVariantId(967'277, 2'188'681);
 		}
+	}
+
+	namespace BSPreCulledObjects
+	{
+		inline constexpr auto QTempDisabled = F4SE::CreateVariantId(824'819, 2'317'325);
+		inline constexpr auto SetTempDisabled = F4SE::CreateVariantId(1'263'609, 2'317'326);
 	}
 
 	namespace BSPrecisionTimer
@@ -994,15 +1006,31 @@ namespace RE::ID
 
 	namespace BSShaderAccumulator
 	{
+		inline constexpr auto RegisterObject_OcclusionMap = F4SE::CreateVariantId(1'123'174, 2'317'865);
 		inline constexpr auto RenderAlphaGeometry = F4SE::CreateVariantId(1'445'970, 2'317'903);
 		inline constexpr auto RenderBatches = F4SE::CreateVariantId(1'048'494, 2'317'894);
 		inline constexpr auto RenderGeometryGroup = F4SE::CreateVariantId(1'379'976, 2'317'897);
 		inline constexpr auto RenderOpaqueDecals = F4SE::CreateVariantId(163'409, 2'317'871);
 	}
 
+	namespace BSShaderManager
+	{
+		inline constexpr auto CachedDirectionalBlendWidth = F4SE::CreateVariantId(996'623, 2'713'322);
+
+		namespace State
+		{
+			inline constexpr auto Singleton = F4SE::CreateVariantId(1'327'069, 2'712'479);
+		}
+	}
+
 	namespace BSShaderProperty
 	{
 		inline constexpr auto SetMaterial = F4SE::CreateVariantId(706'318, 2'316'285);
+
+		namespace RenderPassArray
+		{
+			inline constexpr auto Add = F4SE::CreateVariantId(563'779, 2'316'273);
+		}
 	}
 
 	namespace BSShaderRenderTargets
@@ -1017,7 +1045,16 @@ namespace RE::ID
 
 	namespace BSShaderUtil
 	{
+		inline constexpr auto AccumulateScene = F4SE::CreateVariantId(1'551'978, 2'317'574);
+		inline constexpr auto RenderScene = F4SE::CreateVariantId(1'310'228, 2'317'576);
 		inline constexpr auto SetMaterialAlpha = F4SE::CreateVariantId(211'260, 2'317'566);
+	}
+
+	namespace BSUtilityShader
+	{
+		inline constexpr auto SetupTechnique = F4SE::CreateVariantId(194'247, 2'319'074, 2'319'074);
+		inline constexpr auto CreateCommandBuffer = F4SE::CreateVariantId(768'994, 2'319'078);
+		inline constexpr auto Singleton = F4SE::CreateVariantId(562'442, 2'713'259);
 	}
 
 	namespace BSShadowDirectionalLight
@@ -1873,6 +1910,8 @@ namespace RE::ID
 		inline constexpr auto Run = F4SE::CreateVariantId(1'125'396, 2'718'225, 4'484'191);
 		inline constexpr auto Run_WindowsMessageLoop = F4SE::CreateVariantId(847'266, 2'228'915);
 		inline constexpr auto Swap = F4SE::CreateVariantId(1'075'087, 2'228'913);
+		inline constexpr auto WorldRootCamera = F4SE::CreateVariantId(384'264, 2'228'956);
+		inline constexpr auto GetCanLoad = F4SE::CreateVariantId(1'130'242, 2'228'953);
 	}
 
 	namespace MemoryManager
@@ -1958,6 +1997,7 @@ namespace RE::ID
 	namespace NiCamera
 	{
 		inline constexpr auto BoundInFrustum = F4SE::CreateVariantId(781'526, 2'194'525);
+		inline constexpr auto SetViewFrustum = F4SE::CreateVariantId(24'787, 2'270'334);
 		inline constexpr auto ViewPointToRay = F4SE::CreateVariantId(460'613, 2'270'338);
 		inline constexpr auto WorldPtToScreenPt3 = F4SE::CreateVariantId(109'441, 2'270'344);
 	}
@@ -1966,6 +2006,11 @@ namespace RE::ID
 	{
 		inline constexpr auto GetNiControllerManager = F4SE::CreateVariantId(1'013'515, 2'271'798);
 		inline constexpr auto GetSequenceByName = F4SE::CreateVariantId(846'648, 2'192'808);
+	}
+
+	namespace NiObjectGarbage
+	{
+		inline constexpr auto Add = F4SE::CreateVariantId(1'093'452, 2'270'153);
 	}
 
 	namespace NiControllerSequence
@@ -2243,6 +2288,12 @@ namespace RE::ID
 	namespace Precipitation
 	{
 		inline constexpr auto RenderOcclusionMap = F4SE::CreateVariantId(1'114'882, 2'208'812);
+		inline constexpr auto RenderOcclusionMapImpl = F4SE::CreateVariantId(856'638, 2'208'823);
+		inline constexpr auto ComputeProjection = F4SE::CreateVariantId(362'730, 2'208'824);
+		inline constexpr auto OcclusionEnabled = F4SE::CreateVariantId(834'419, 2'692'284, 4'799'576);
+		inline constexpr auto BoxSize = F4SE::CreateVariantId(153'127, 2'692'285, 4'799'577);
+		inline constexpr auto Direction = F4SE::CreateVariantId(348'873, 2'692'288, 4'799'580);
+		inline constexpr auto OcclusionMatrix = F4SE::CreateVariantId(817'636, 2'713'095);
 	}
 
 	namespace ProcessLists
@@ -2683,8 +2734,10 @@ namespace RE::ID
 	{
 		inline constexpr auto AttachReference3D = F4SE::CreateVariantId(125'567, 2'200'620);
 		inline constexpr auto FindInFileFast = F4SE::CreateVariantId(577'761, 2'200'375);
+		inline constexpr auto Get3D = F4SE::CreateVariantId(485'340, 2'200'234);
 		inline constexpr auto GetInteriorOffset = F4SE::CreateVariantId(655'838, 2'200'350);
 		inline constexpr auto Load = F4SE::CreateVariantId(165'674, 2'200'163);
+		inline constexpr auto PerformCellNodeAttach = F4SE::CreateVariantId(90'562, 2'200'656);
 		inline constexpr auto RemoveReference = F4SE::CreateVariantId(650'855, 2'200'299);
 		inline constexpr auto SetCullCellMarkers = F4SE::CreateVariantId(192'259, 2'192'259);
 		inline constexpr auto SetInteriorOffset = F4SE::CreateVariantId(1'439'668, 2'200'351);
@@ -2710,6 +2763,7 @@ namespace RE::ID
 		inline constexpr auto GetCurrentLocation = F4SE::CreateVariantId(1'135'470, 2'201'163);
 		inline constexpr auto GetEditorDead = F4SE::CreateVariantId(941'388, 2'200'781);
 		inline constexpr auto GetGoldAmount = F4SE::CreateVariantId(564'356, 2'200'923);
+		inline constexpr auto Set3DVerySimple = F4SE::CreateVariantId(678'342, 2'201'057);
 		inline constexpr auto GetHasOwner = F4SE::CreateVariantId(1'016'277, 2'202'622);
 		inline constexpr auto GetInventoryObjectCount = F4SE::CreateVariantId(333'415, 2'200'939);
 		inline constexpr auto GetItemCount = F4SE::CreateVariantId(635'042, 2'200'996);

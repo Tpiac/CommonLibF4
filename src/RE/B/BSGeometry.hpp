@@ -2,6 +2,7 @@
 
 #include "RE/B/BSGraphics_VertexDesc.hpp"
 #include "RE/N/NiAVObject.hpp"
+#include "RE/N/NiAlphaProperty.hpp"
 #include "RE/N/NiPointer.hpp"
 
 namespace RE::BSGraphics
@@ -64,6 +65,12 @@ namespace RE
 			}
 
 			return nullptr;
+		}
+
+		[[nodiscard]]
+		auto GetAlphaProperty() const noexcept -> NiAlphaProperty*
+		{
+			return static_cast<NiAlphaProperty*>(properties[0].get());
 		}
 
 		// members

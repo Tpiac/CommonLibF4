@@ -31,6 +31,14 @@ namespace RE
 		static auto GetSingleton() noexcept -> Main*;
 
 		[[nodiscard]]
+		static auto WorldRootCamera() -> NiCamera*
+		{
+			using FuncType = decltype(&Main::WorldRootCamera);
+			static const auto FUNC = REL::Relocation<FuncType>(ID::Main::WorldRootCamera);
+			return std::invoke(FUNC);
+		}
+
+		[[nodiscard]]
 		static auto GetWorldRootNode() noexcept -> NiPointer<SceneGraph>&;
 		[[nodiscard]]
 		static auto GetMenuRootNode() noexcept -> NiPointer<SceneGraph>&;

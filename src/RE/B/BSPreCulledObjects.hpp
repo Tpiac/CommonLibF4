@@ -7,6 +7,21 @@ namespace RE
 
 namespace RE::BSPreCulledObjects
 {
+	[[nodiscard]]
+	inline auto QTempDisabled() -> bool
+	{
+		using FuncType = decltype(&QTempDisabled);
+		static const auto FUNC = REL::Relocation<FuncType>{ ID::BSPreCulledObjects::QTempDisabled };
+		return FUNC();
+	}
+
+	inline void SetTempDisabled(bool a_disabled, bool a_notify)
+	{
+		using FuncType = decltype(&SetTempDisabled);
+		static const auto FUNC = REL::Relocation<FuncType>{ ID::BSPreCulledObjects::SetTempDisabled };
+		FUNC(a_disabled, a_notify);
+	}
+
 	class ObjectRecord
 	{
 	public:

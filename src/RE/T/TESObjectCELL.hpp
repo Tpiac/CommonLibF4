@@ -18,6 +18,7 @@ namespace RE
 	class LOADED_CELL_DATA;
 	class NavMeshArray;
 	class NiAVObject;
+	class NiNode;
 	class NiPoint2;
 	class NiPoint3;
 	class TESRegionList;
@@ -202,6 +203,14 @@ namespace RE
 		auto GetExteriorData() const noexcept -> EXTERIOR_DATA*
 		{
 			return IsExterior() ? exteriorData : nullptr;
+		}
+
+		[[nodiscard]]
+		auto Get3D() const -> NiNode*
+		{
+			using FuncType = decltype(&TESObjectCELL::Get3D);
+			static const auto FUNC = REL::Relocation<FuncType>(ID::TESObjectCELL::Get3D);
+			return std::invoke(FUNC, this);
 		}
 
 		[[nodiscard]]

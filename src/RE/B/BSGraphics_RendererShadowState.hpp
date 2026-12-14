@@ -12,7 +12,11 @@ namespace RE::BSGraphics
 	enum class DepthStencilExtraMode : std::int32_t;
 	enum class DepthStencilStencilMode : std::int32_t;
 	enum class RasterStateCullMode : std::int32_t;
-	enum class RasterStateDepthBiasMode : std::int32_t;
+	enum class RasterStateDepthBiasMode : std::int32_t
+	{
+		None = 0,
+		ShadowDepth = 8 // DepthBias 12, slope 6.0, clamp -100
+	};
 	enum class RasterStateFillMode : std::int32_t;
 	enum class RasterStateScissorMode : std::int32_t;
 	enum class SetRenderTargetMode : std::int32_t;

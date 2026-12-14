@@ -7,7 +7,11 @@
 namespace RE
 {
 	class BSEffectShaderData;
+	class BSFadeNode;
+	class BSGeometry;
+	class BSLight;
 	class BSRenderPass;
+	class BSShader;
 	class BSShaderAccumulator;
 	class BSShaderMaterial;
 	class NiTexture;
@@ -108,6 +112,22 @@ namespace RE
 		class RenderPassArray
 		{
 		public:
+			auto Add(
+				BSShader* a_shader,
+				BSShaderProperty* a_property,
+				BSGeometry* a_geometry,
+				std::uint32_t a_passEnum,
+				std::uint8_t a_passType,
+				BSLight* a_light0,
+				BSLight* a_light1,
+				BSLight* a_light2,
+				BSLight* a_light3) -> BSRenderPass*
+			{
+				using FuncType = decltype(&RenderPassArray::Add);
+				static const auto FUNC = REL::Relocation<FuncType>(ID::BSShaderProperty::RenderPassArray::Add);
+				return std::invoke(FUNC, this, a_shader, a_property, a_geometry, a_passEnum, a_passType, a_light0, a_light1, a_light2, a_light3);
+			}
+
 			// members
 			BSRenderPass* passList{nullptr}; // 0x00
 		};

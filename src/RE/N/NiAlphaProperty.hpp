@@ -57,6 +57,18 @@ namespace RE
 		void SetAlphaBlending(bool a_value);
 		void SetAlphaTesting(bool a_value);
 
+		[[nodiscard]]
+		auto GetAlphaBlending() const noexcept -> bool
+		{
+			return (flags.underlying() & 0x1) != 0;
+		}
+
+		[[nodiscard]]
+		auto GetAlphaTesting() const noexcept -> bool
+		{
+			return (flags.underlying() & 0x200) != 0;
+		}
+
 		// members
 		REX::EnumSet<Flags, std::uint16_t> flags{0xEC}; // 0x28
 		std::int8_t alphaTestRef{0};					// 0x2A

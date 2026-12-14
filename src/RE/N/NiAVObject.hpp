@@ -26,6 +26,10 @@ namespace RE
 		{
 			None = 0,
 			AppCulled = static_cast<std::uint64_t>(1) << 0,
+			AlwaysDraw = static_cast<std::uint64_t>(1) << 11,
+			MeshLOD = static_cast<std::uint64_t>(1) << 12,
+			FixedWorldBound = static_cast<std::uint64_t>(1) << 13,
+			SkipOcclusionRegister = static_cast<std::uint64_t>(1) << 35,
 			ShadowCaster = static_cast<std::uint64_t>(1) << 40
 		};
 
@@ -58,6 +62,18 @@ namespace RE
 		virtual void OnVisible(NiCullingProcess& a_culler);							  // 0x39 - { return; }
 
 		GAME_HEAP_REDEFINE_ALIGNED_NEW(NiAVObject);
+
+		[[nodiscard]]
+		auto HasFlag(Flags a_flag) const noexcept -> bool
+		{
+			return flags.any(a_flag);
+		}
+
+		[[nodiscard]]
+		auto GetAppCulled() const noexcept -> bool
+		{
+			return flags.any(Flags::AppCulled);
+		}
 
 		void CullGeometry(bool a_cull);
 		void CullNode(bool a_cull);

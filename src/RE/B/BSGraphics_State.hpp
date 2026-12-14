@@ -48,6 +48,10 @@ namespace RE::BSGraphics
 		bool shadows;										   // 0x0A3
 		bool compiledShaderThisFrame;						   // 0x0A4
 		REX::Enum<TAA_STATE, std::int32_t> taaState;		   // 0x0A8
+		void SetTAAState(TAA_STATE a_state) noexcept
+		{
+			taaState = a_state;
+		}
 		std::uint32_t taaDisableCounter;					   // 0x0AC
 		std::uint32_t trijuiceState;						   // 0x0B0
 		NiPointer<NiTexture> defaultTextureBlack;			   // 0x0B8

@@ -68,6 +68,13 @@ namespace RE
 			return WorldPtToScreenPt3(worldToCam, port, a_point, a_x, a_y, a_z, a_zeroTolerance);
 		}
 
+		void SetViewFrustum(const NiFrustum& a_frustum)
+		{
+			using FuncType = decltype(&NiCamera::SetViewFrustum);
+			static const auto FUNC = REL::Relocation<FuncType>(ID::NiCamera::SetViewFrustum);
+			std::invoke(FUNC, this, a_frustum);
+		}
+
 		static auto WorldPtToScreenPt3(
 			std::array<std::array<REX::Float32, 4>, 4> a_matrix,
 			const NiRectF& a_port,

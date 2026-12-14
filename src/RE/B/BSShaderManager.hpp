@@ -124,9 +124,23 @@ namespace RE
 			LoopFilter = 3
 		};
 
+		[[nodiscard]]
+		static auto GetCachedDirectionalBlendWidth() -> REX::Float32&
+		{
+			static const auto VALUE = REL::Relocation<REX::Float32*>(ID::BSShaderManager::CachedDirectionalBlendWidth);
+			return *VALUE;
+		}
+
 		class State
 		{
 		public:
+			[[nodiscard]]
+			static auto GetSingleton() noexcept -> State*
+			{
+				static const auto SINGLETON = REL::Relocation<State*>(ID::BSShaderManager::State::Singleton);
+				return SINGLETON.get();
+			}
+
 			// members
 			std::array<ShadowSceneNode*, 5> shadowSceneNode; // 0x00
 			std::array<REX::Float32, 6> timerValues;		 // 0x28

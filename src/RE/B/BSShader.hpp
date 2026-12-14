@@ -26,6 +26,24 @@ namespace RE
 		inline static constexpr const auto& RTTI = RTTI::BSShader;
 		inline static constexpr const auto& VTABLE = VTABLE::BSShader;
 
+		struct BuildCommandBufferParam
+		{
+		public:
+			// members
+			BSGeometry*   geometry;        // 0x00
+			std::uint32_t vertexRegisters; // 0x08, float4 count
+			std::uint32_t pixelRegisters;  // 0x0C, float4 count
+			std::byte     unk10[0x10];     // 0x10
+			const float*  vertexConstants; // 0x20
+			float*        pixelConstants;  // 0x28
+			std::byte     unk30[0x38];     // 0x30
+		};
+		static_assert(offsetof(BuildCommandBufferParam, vertexRegisters) == 0x08);
+		static_assert(offsetof(BuildCommandBufferParam, pixelRegisters) == 0x0C);
+		static_assert(offsetof(BuildCommandBufferParam, vertexConstants) == 0x20);
+		static_assert(offsetof(BuildCommandBufferParam, pixelConstants) == 0x28);
+		static_assert(sizeof(BuildCommandBufferParam) == 0x68);
+
 		~BSShader() override; // 0x00
 
 		// add
