@@ -1,10 +1,13 @@
 #pragma once
 
+#include "F4SE/Runtimes.hpp"
 #include "RE/B/BSGraphics_CameraStateData.hpp"
 #include "RE/B/BSGraphics_FogStateType.hpp"
 #include "RE/B/BSTArray.hpp"
 #include "RE/N/NiPointer.hpp"
 #include "RE/N/NiRect.hpp"
+
+#include <cstddef>
 
 namespace RE
 {
@@ -48,10 +51,18 @@ namespace RE::BSGraphics
 		bool shadows;										   // 0x0A3
 		bool compiledShaderThisFrame;						   // 0x0A4
 		REX::Enum<TAA_STATE, std::int32_t> taaState;		   // 0x0A8
+
+		[[nodiscard]]
+		auto GetTAAState() const noexcept -> TAA_STATE
+		{
+			return GetRuntimeTAAState().get();
+		}
+
 		void SetTAAState(TAA_STATE a_state) noexcept
 		{
-			taaState = a_state;
+			GetRuntimeTAAState() = a_state;
 		}
+
 		std::uint32_t taaDisableCounter;					   // 0x0AC
 		std::uint32_t trijuiceState;						   // 0x0B0
 		NiPointer<NiTexture> defaultTextureBlack;			   // 0x0B8
@@ -76,6 +87,30 @@ namespace RE::BSGraphics
 		CameraStateData cameraState;						   // 0x160
 		bool commitTexturesOnCreation;						   // 0x3B0
 		bool immediateTextureLoads;							   // 0x3B1
+
+	private:
+		static constexpr std::size_t kTAAStateOffsetOG = 0xA8;
+		static constexpr std::size_t kTAAStateOffsetNGAE = 0xAC;
+
+		[[nodiscard]]
+		static auto GetTAAStateOffset() noexcept -> std::size_t
+		{
+			return F4SE::IsRuntimeAtLeastNG() ? kTAAStateOffsetNGAE : kTAAStateOffsetOG;
+		}
+
+		[[nodiscard]]
+		auto GetRuntimeTAAState() noexcept -> REX::Enum<TAA_STATE, std::int32_t>&
+		{
+			return *reinterpret_cast<REX::Enum<TAA_STATE, std::int32_t>*>(
+				reinterpret_cast<std::byte*>(this) + GetTAAStateOffset());
+		}
+
+		[[nodiscard]]
+		auto GetRuntimeTAAState() const noexcept -> const REX::Enum<TAA_STATE, std::int32_t>&
+		{
+			return *reinterpret_cast<const REX::Enum<TAA_STATE, std::int32_t>*>(
+				reinterpret_cast<const std::byte*>(this) + GetTAAStateOffset());
+		}
 	};
 
 	static_assert(sizeof(State) == 0x3C0);
